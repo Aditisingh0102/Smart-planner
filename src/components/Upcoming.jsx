@@ -1,8 +1,8 @@
 const Upcoming = () => {
   return (
-    <div className="upcoming">
-      <h4>Upcoming Deadlines</h4>
-      <p>No deadlines yet</p>
+    <div>
+      <h1>Upcoming Tasks</h1>
+      <p>No upcoming tasks</p>
     </div>
   );
 };
