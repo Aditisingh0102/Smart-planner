@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import "./Auth.css";
@@ -8,8 +8,28 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [emailValid, setEmailValid] = useState(null);
+  const [touched, setTouched] = useState({});
+  const [shake, setShake] = useState(false);
   const navigate = useNavigate();
   const { login } = useContext(AuthContext);
+
+  // Real-time email validation
+  useEffect(() => {
+    if (touched.email) {
+      setEmailValid(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    }
+  }, [email, touched.email]);
+
+  const handleBlur = (field) => {
+    setTouched({ ...touched, [field]: true });
+  };
+
+  const triggerShake = () => {
+    setShake(true);
+    setTimeout(() => setShake(false), 500);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -20,12 +40,14 @@ const Login = () => {
     if (!email || !password) {
       setError("Please fill in all fields");
       setLoading(false);
+      triggerShake();
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError("Please enter a valid email");
       setLoading(false);
+      triggerShake();
       return;
     }
 
@@ -43,7 +65,7 @@ const Login = () => {
 
   return (
     <div className="auth-container">
-      <div className="auth-card">
+      <div className={`auth-card ${shake ? 'shake' : ''}`}>
         <div className="auth-header">
           <h1>📱 Smart Planner</h1>
           <h2>Welcome Back!</h2>
@@ -51,30 +73,56 @@ const Login = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
-          {error && <div className="error-message">{error}</div>}
+          {error && (
+            <div className="error-message animate-in">
+              <span className="error-icon">⚠️</span>
+              {error}
+            </div>
+          )}
 
           <div className="form-group">
-            <label htmlFor="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-              disabled={loading}
-            />
+            <label htmlFor="email">
+              Email Address
+              {emailValid === true && <span className="validation-icon success">✓</span>}
+              {emailValid === false && <span className="validation-icon error">✗</span>}
+            </label>
+            <div className="input-wrapper">
+              <span className="input-icon">📧</span>
+              <input
+                type="email"
+                id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                onBlur={() => handleBlur('email')}
+                placeholder="your@email.com"
+                disabled={loading}
+                className={emailValid === true ? 'valid with-icon' : emailValid === false ? 'invalid with-icon' : 'with-icon'}
+              />
+            </div>
           </div>
 
           <div className="form-group">
             <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              disabled={loading}
-            />
+            <div className="input-wrapper password-wrapper">
+              <span className="input-icon">🔒</span>
+              <input
+                type={showPassword ? "text" : "password"}
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                disabled={loading}
+                className="with-icon"
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+                tabIndex="-1"
+              >
+                {showPassword ? '👁️' : '👁️‍🗨️'}
+              </button>
+            </div>
           </div>
 
           <button
@@ -82,7 +130,17 @@ const Login = () => {
             className="auth-button"
             disabled={loading}
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? (
+              <>
+                <span className="spinner"></span>
+                Signing in...
+              </>
+            ) : (
+              <>
+                <span className="button-icon">🔑</span>
+                Sign In
+              </>
+            )}
           </button>
         </form>
 
