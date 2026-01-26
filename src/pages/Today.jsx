@@ -81,6 +81,7 @@ const Today = () => {
     const updatedTasks = [...allTasks, task];
     setAllTasks(updatedTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+    window.dispatchEvent(new Event("tasksUpdated"));
     
     setNewTask({ title: "", priority: "Medium", time: "", name: "" });
     setShowAddTask(false);
@@ -98,6 +99,7 @@ const Today = () => {
     );
     setAllTasks(updatedAllTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedAllTasks));
+    window.dispatchEvent(new Event("tasksUpdated"));
   };
 
   // Delete task
@@ -105,6 +107,7 @@ const Today = () => {
     const updatedAllTasks = allTasks.filter(task => task.id !== id);
     setAllTasks(updatedAllTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedAllTasks));
+    window.dispatchEvent(new Event("tasksUpdated"));
   };
 
   // Priority color

@@ -20,6 +20,8 @@ const Dashboard = () => {
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
+    // Dispatch custom event for real-time sync
+    window.dispatchEvent(new Event("tasksUpdated"));
   }, [tasks]);
 
   const addTask = (taskText, priority, date, time) => {
