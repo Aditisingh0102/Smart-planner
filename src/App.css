@@ -5,23 +5,25 @@
 }
 
 :root {
-  --primary: #667eea;
-  --secondary: #764ba2;
-  --accent: #f093fb;
-  --success: #4CAF50;
-  --warning: #FFA500;
-  --danger: #ff4757;
-  --dark: #1a1a2e;
-  --light: #f5f7fa;
+  --primary: #0f172a;
+  --primary-light: #1e293b;
+  --primary-lighter: #334155;
+  --accent: #0284c7;
+  --accent-light: #0ea5e9;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --dark: #0f172a;
+  --light: #f8fafc;
   --card-bg: #fff;
-  --text-primary: #2c3e50;
-  --text-secondary: #7f8c8d;
-  --border: #e8eef7;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
 }
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
@@ -30,14 +32,14 @@ body {
 .layout {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   gap: 0;
 }
 
 .main-content {
   flex: 1;
   padding: 30px 40px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   min-height: 100vh;
   overflow-y: auto;
 }
